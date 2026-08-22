@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stories — Too long; do read.</title>
+<meta name="description" content="A quiet place for the pieces that don't fit in a scroll. One story at a time, long enough to change your mind.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,200..700;1,6..72,200..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* 
+   STORIES — design tokens
+   Palette sampled directly from the supplied logo artwork:
+     paper #FAF8F3 · ink #1C1A16 · ember #C8602A
+   */
+:root{
+  color-scheme: light;
+
+  /* colour */
+  --paper:        #FAF8F3;
+  --paper-deep:   #F1ECE1;
+  --paper-edge:   #E6DFD1;
+  --ink:          #1C1A16;
+  --ink-soft:     #5F594E;
+  --ink-faint:    #8C8578;
+  --ember:        #C8602A;
+  --ember-deep:   #A94D1F;
+  --ember-wash:   #F0DDCE;
+  --rule:         rgba(28,26,22,.13);
+  --rule-strong:  rgba(28,26,22,.28);
+
+  /* type */
+  --display: "Fraunces", "Hoefler Text", Georgia, serif;
+  --read:    "Newsreader", Georgia, "Times New Roman", serif;
+  --ui:      "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --t--2: .735rem;
+  --t--1: .83rem;
+  --t-0:  1rem;
+  --t-1:  1.2rem;
+  --t-2:  clamp(1.35rem, 1.15rem + .8vw, 1.72rem);
+  --t-3:  clamp(1.62rem, 1.3rem + 1.5vw, 2.35rem);
+  --t-4:  clamp(2rem,   1.5rem + 2.6vw, 3.1rem);
+  --t-5:  clamp(2.6rem, 1.5rem + 5.6vw, 5.4rem);
+
+  /* space */
+  --gut: clamp(1.15rem, 4vw, 3.25rem);
+  --band: clamp(3.5rem, 7vw, 7rem);
+  --measure: 33.5rem;
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--ui);
+  font-size:var(--t-0);
+  line-height:1.6;
+  font-synthesis-weight:none;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img,svg{ display:block; max-width:100%; }
+button,input{ font:inherit; color:inherit; }
+
+/* ── the brand grammar ───────────────────────────────────────────
+   The wordmark reads black "Sto" + orange italic "ries" — one word
+   whose tail turns. Every display heading inherits that logic:
+   <em> is the tail, and the tail always turns ember italic.        */
+h1,h2,h3,h4{
+  font-family:var(--display);
+  font-weight:500;
+  font-variation-settings:"SOFT" 24,"WONK" 1;
+  line-height:1.04;
+  letter-spacing:-.021em;
+  margin:0;
+  text-wrap:balance;
+}
+h1 em,h2 em,h3 em,h4 em{
+  font-style:italic;
+  color:var(--ember);
+  font-variation-settings:"SOFT" 40,"WONK" 1;
+}
+
+a{ color:inherit; text-decoration:none; }
+
+:focus-visible{
+  outline:2px solid var(--ember);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.skip{
+  position:absolute; left:var(--gut); top:-4rem; z-index:99;
+  background:var(--ink); color:var(--paper);
+  padding:.6rem 1rem; font-size:var(--t--1);
+  transition:top .2s var(--ease);
+}
+.skip:focus{ top:.75rem; }
+
+.wrap{ width:100%; max-width:1220px; margin-inline:auto; padding-inline:var(--gut); }
+
+/* eyebrow / small-caps utility label */
+.label{
+  font-family:var(--ui);
+  font-size:var(--t--2);
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+.label--ember{ color:var(--ember); }
+
+/* ── the "…" device, lifted from beneath the wordmark ───────────
+   Used as a section divider and as an end-of-story mark.          */
+.dots{ display:flex; gap:7px; align-items:center; }
+.dots i{ width:4px; height:4px; border-radius:50%; background:var(--ember); opacity:.85; }
+
+/* ══════════════════════════════════════════════════════════════
+   WORDMARK — rebuilt in live type
+   ══════════════════════════════════════════════════════════════ */
+.mark{ display:flex; align-items:center; gap:.62rem; }
+.mark__glyph{ width:22px; height:44px; overflow:visible; flex:none; }
+/* one shared path, three render sizes — stroke weight is scaled to
+   the rendered width so the optical line weight stays constant.
+   The two terminal dots keep their own fill attributes (ink + ember),
+   so deliberately no fill rule here. */
+.mark__glyph path{ fill:none; stroke:url(#emberGrad); stroke-width:34; stroke-linecap:round; }
+.mark__type{ display:flex; flex-direction:column; gap:.18rem; }
+.mark__word{
+  font-family:var(--display);
+  font-size:1.62rem;
+  font-weight:600;
+  line-height:.95;
+  letter-spacing:-.028em;
+  font-variation-settings:"SOFT" 20,"WONK" 1;
+}
+.mark__word b{ font-weight:600; color:var(--ink); }
+.mark__word i{
+  font-style:italic; color:var(--ember); font-weight:500;
+  font-variation-settings:"SOFT" 44,"WONK" 1;
+}
+.mark__rule{ border-top:1px solid var(--rule); padding-top:.24rem; }
+.mark__rule .dots i{ width:3px; height:3px; }
+
+/* ══════════════════════════════════════════════════════════════
+   HEADER
+   ══════════════════════════════════════════════════════════════ */
+.head{
+  position:sticky; top:0; z-index:40;
+  background:rgba(250,248,243,.88);
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(10px) saturate(1.4);
+  border-bottom:1px solid var(--rule);
+}
+.head__in{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1.5rem; min-height:5rem;
+}
+.nav{ display:flex; align-items:center; gap:clamp(1rem,2.4vw,2.1rem); }
+.nav a{
+  font-size:var(--t--1); font-weight:500; letter-spacing:.01em;
+  color:var(--ink-soft);
+  padding:.4rem 0;
+  position:relative;
+  transition:color .22s var(--ease);
+}
+.nav a::after{
+  content:""; position:absolute; left:0; right:100%; bottom:.1rem;
+  height:1px; background:var(--ember);
+  transition:right .3s var(--ease);
+}
+.nav a:hover{ color:var(--ink); }
+.nav a:hover::after{ right:0; }
+.nav a.on{ color:var(--ink); }
+.nav a.on::after{ right:0; }
+.nav__li{ display:inline-flex; align-items:center; gap:.4rem; }
+.nav__li svg{ width:14px; height:14px; }
+
+/* ══════════════════════════════════════════════════════════════
+   HERO — asymmetric. The thesis is the tagline itself, set as a
+   rebuttal to "tl;dr" (struck out above it), with the logo's
+   continuous stroke drawing itself alongside.
+   ══════════════════════════════════════════════════════════════ */
+.hero{ padding-block:clamp(3rem,7vw,6.5rem) clamp(2.5rem,5vw,4.5rem); }
+.hero__grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:center;
+}
+.hero__tldr{
+  display:inline-block;
+  font-family:var(--ui); font-size:var(--t--1); font-weight:500;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink-faint);
+  text-decoration:line-through;
+  text-decoration-color:var(--ember);
+  text-decoration-thickness:1.5px;
+  margin-bottom:1.15rem;
+}
+.hero h1{
+  font-size:var(--t-5);
+  font-weight:400;
+  letter-spacing:-.035em;
+  line-height:.93;
+  font-variation-settings:"SOFT" 28,"WONK" 1;
+}
+.hero h1 span{ display:block; }
+.hero__lede{
+  font-family:var(--read);
+  font-size:var(--t-1);
+  line-height:1.62;
+  color:var(--ink-soft);
+  max-width:31rem;
+  margin:1.6rem 0 0;
+  font-variation-settings:"opsz" 20;
+}
+.hero__acts{ display:flex; flex-wrap:wrap; gap:.9rem 1.4rem; align-items:center; margin-top:2.2rem; }
+
+.btn{
+  display:inline-flex; align-items:center; gap:.6rem;
+  background:var(--ink); color:var(--paper);
+  border:1px solid var(--ink);
+  padding:.78rem 1.4rem;
+  font-size:var(--t--1); font-weight:500; letter-spacing:.02em;
+  cursor:pointer;
+  transition:background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+}
+.btn:hover{ background:var(--ember); border-color:var(--ember); color:#fff; }
+.btn__arrow{ transition:transform .28s var(--ease); }
+.btn:hover .btn__arrow{ transform:translateX(3px); }
+.btn--ghost{
+  background:transparent; color:var(--ink-soft); border-color:transparent;
+  padding-inline:0;
+}
+.btn--ghost:hover{ background:transparent; color:var(--ember); border-color:transparent; }
+
+/* the drawn stroke */
+.hero__art{ display:flex; justify-content:center; }
+.stroke{ width:100%; max-width:290px; height:auto; overflow:visible; }
+.stroke__path{
+  fill:none;
+  stroke:url(#emberGrad);
+  stroke-width:7.5;
+  stroke-linecap:round;
+}
+.stroke__dot{ opacity:0; }
+
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+@keyframes dotIn{ to{ opacity:1; } }
+@keyframes rise{ to{ opacity:1; transform:none; } }
+
+.anim .stroke__path{
+  stroke-dasharray:1; stroke-dashoffset:1;
+  animation:draw 2.1s var(--ease) .25s forwards;
+}
+.anim .stroke__dot--a{ animation:dotIn .5s ease .3s forwards; }
+.anim .stroke__dot--b{ animation:dotIn .6s ease 2.2s forwards; }
+.anim .rise{ opacity:0; transform:translateY(14px); animation:rise .85s var(--ease) forwards; }
+.anim .rise-1{ animation-delay:.05s; }
+.anim .rise-2{ animation-delay:.16s; }
+.anim .rise-3{ animation-delay:.28s; }
+.anim .rise-4{ animation-delay:.4s; }
+
+/* ══════════════════════════════════════════════════════════════
+   FEATURED
+   ══════════════════════════════════════════════════════════════ */
+.feat{ padding-block:0 var(--band); }
+.feat__card{
+  display:grid;
+  grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);
+  gap:clamp(1.25rem,3vw,3rem);
+  border-top:1px solid var(--rule-strong);
+  border-bottom:1px solid var(--rule);
+  padding-block:clamp(1.6rem,3vw,2.6rem);
+  position:relative;
+}
+.feat__aside{ display:flex; flex-direction:column; gap:.8rem; }
+.feat__body{ max-width:44rem; }
+.feat__title{
+  font-size:var(--t-4);
+  margin-block:.35rem .7rem;
+  transition:color .25s var(--ease);
+}
+.feat__card:hover .feat__title{ color:var(--ember-deep); }
+.feat__dek{
+  font-family:var(--read); font-size:var(--t-1); line-height:1.6;
+  color:var(--ink-soft); margin:0 0 1.3rem; max-width:38rem;
+}
+.byline{
+  display:flex; flex-wrap:wrap; align-items:center; gap:.55rem;
+  font-size:var(--t--1); color:var(--ink-faint);
+}
+.byline b{ font-weight:500; color:var(--ink-soft); }
+.sep{ width:3px; height:3px; border-radius:50%; background:var(--ink-faint); opacity:.6; flex:none; }
+a.label{ transition:color .22s var(--ease); }
+a.label:hover{ color:var(--ember-deep); }
+
+/* read-time "measure" — time rendered as ticks, not a pill */
+.measure{ display:flex; align-items:center; gap:.55rem; }
+.measure__ticks{ display:flex; gap:2.5px; align-items:flex-end; height:11px; }
+.measure__ticks i{ width:1.5px; background:var(--ember); opacity:.55; height:100%; }
+.measure__ticks i:nth-child(3n){ opacity:.9; }
+.measure__n{ font-size:var(--t--2); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft); font-weight:500; }
+
+/* ══════════════════════════════════════════════════════════════
+   INDEX — stories as a typographic ledger. No boxes, no shadows,
+   no images anywhere on this site: the type is the artwork.
+   ══════════════════════════════════════════════════════════════ */
+.sec__head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:1.5rem; margin-bottom:1.8rem;
+}
+.sec__head h2{ font-size:var(--t-3); }
+
+.index{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(1.75rem,4vw,4rem);
+}
+.card{
+  display:block;
+  border-top:1px solid var(--rule);
+  padding-block:1.6rem;
+  position:relative;
+}
+.card::before{
+  content:""; position:absolute; top:-1px; left:0; right:100%;
+  height:1px; background:var(--ember);
+  transition:right .45s var(--ease);
+}
+.card:hover::before{ right:0; }
+.card__top{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.7rem; }
+.card__title{
+  font-size:var(--t-2);
+  margin:0 0 .5rem;
+  transition:transform .3s var(--ease), color .25s var(--ease);
+}
+.card:hover .card__title{ transform:translateX(5px); color:var(--ember-deep); }
+.card__dek{
+  font-family:var(--read); font-size:.99rem; line-height:1.58;
+  color:var(--ink-soft); margin:0 0 .9rem;
+}
+.card__cat{
+  font-family:var(--ui); font-size:var(--t--2); font-weight:500;
+  letter-spacing:.15em; text-transform:uppercase; color:var(--ink-faint);
+  transition:color .25s var(--ease);
+}
+.card:hover .card__cat{ color:var(--ember); }
+
+/* ══════════════════════════════════════════════════════════════
+   CATEGORIES
+   ══════════════════════════════════════════════════════════════ */
+.page{ padding-block:clamp(2.75rem,6vw,5rem) var(--band); }
+.page__head{ max-width:46rem; margin-bottom:clamp(2rem,4vw,3.25rem); }
+.page__head h1{ font-size:var(--t-4); margin-block:.7rem .9rem; }
+.page__head p{
+  font-family:var(--read); font-size:var(--t-1); line-height:1.6;
+  color:var(--ink-soft); margin:0; max-width:36rem;
+}
+
+.filters{
+  display:flex; flex-wrap:wrap; gap:.5rem;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  padding-block:1rem;
+  margin-bottom:2.25rem;
+}
+.chip{
+  display:inline-flex; align-items:baseline; gap:.45rem;
+  background:transparent; border:1px solid var(--rule);
+  padding:.5rem .95rem;
+  font-size:var(--t--1); font-weight:500; color:var(--ink-soft);
+  cursor:pointer;
+  transition:background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease);
+}
+.chip sup{ font-size:var(--t--2); color:var(--ink-faint); font-weight:400; }
+.chip:hover{ border-color:var(--rule-strong); color:var(--ink); }
+.chip[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.chip[aria-pressed="true"] sup{ color:var(--ember-wash); }
+
+.empty{
+  font-family:var(--read); font-size:var(--t-1); color:var(--ink-soft);
+  padding-block:3rem; border-top:1px solid var(--rule);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   STORY — the reading view.
+   Interface speaks in sans; stories speak in serif.
+   ══════════════════════════════════════════════════════════════ */
+.story{ padding-block:clamp(2.5rem,5vw,4.5rem) var(--band); position:relative; }
+.story__in{ max-width:var(--measure); margin-inline:auto; }
+.story__hat{ margin-bottom:2.4rem; }
+.story h1{
+  font-size:var(--t-4);
+  font-weight:400;
+  margin-block:.85rem 1.1rem;
+  letter-spacing:-.028em;
+}
+.story__dek{
+  font-family:var(--read); font-size:var(--t-1); line-height:1.6;
+  color:var(--ink-soft); margin:0 0 1.5rem; font-style:italic;
+}
+.story__meta{
+  display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  padding-block:.9rem;
+}
+
+.prose{
+  font-family:var(--read);
+  font-size:1.185rem;
+  line-height:1.72;
+  font-variation-settings:"opsz" 16;
+  color:#26231D;
+}
+.prose p{ margin:0 0 1.45em; }
+.prose p:first-of-type::first-letter{
+  float:left;
+  font-family:var(--display);
+  font-size:3.9em;
+  line-height:.82;
+  font-weight:500;
+  color:var(--ember);
+  padding:.06em .09em 0 0;
+  font-variation-settings:"SOFT" 30,"WONK" 1;
+}
+.prose blockquote{
+  margin:2rem 0;
+  padding-left:1.35rem;
+  border-left:2px solid var(--ember);
+  font-size:1.3rem; line-height:1.5; font-style:italic;
+  color:var(--ink);
+}
+.prose h2{
+  font-size:var(--t-2); margin:2.4rem 0 .9rem;
+}
+.prose a{ color:var(--ember-deep); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+
+.story__end{
+  display:flex; justify-content:center;
+  margin:2.75rem 0;
+}
+.story__end .dots i{ width:5px; height:5px; }
+
+.nextup{
+  border-top:1px solid var(--rule-strong);
+  padding-top:1.5rem;
+  display:block;
+}
+.nextup h3{ font-size:var(--t-2); margin-top:.5rem; transition:color .25s var(--ease); }
+.nextup:hover h3{ color:var(--ember-deep); }
+
+/* reading progress — the logo's own stroke, filling as you read */
+.prog{
+  position:fixed;
+  left:clamp(.9rem,3.2vw,3rem);
+  top:50%; transform:translateY(-50%);
+  width:clamp(30px,3.4vw,44px);
+  z-index:20;
+  opacity:0;
+  transition:opacity .5s var(--ease);
+  pointer-events:none;
+}
+.prog.show{ opacity:1; }
+.prog svg{ width:100%; height:auto; overflow:visible; }
+.prog__track{ fill:none; stroke:var(--rule); stroke-width:26; stroke-linecap:round; }
+.prog__fill{
+  fill:none; stroke:url(#emberGradV); stroke-width:26; stroke-linecap:round;
+  stroke-dasharray:1; stroke-dashoffset:1;
+}
+/* the travelling head dot is positioned and coloured from script,
+   so it must be an inline style to beat this class */
+.prog__head{ fill:var(--ink); }
+@media (max-width:1180px){ .prog{ display:none; } }
+
+/* ══════════════════════════════════════════════════════════════
+   ABOUT
+   ══════════════════════════════════════════════════════════════ */
+.manifesto{ max-width:var(--measure); margin-inline:auto; }
+.manifesto .prose{ font-size:1.22rem; }
+.manifesto__pull{
+  font-family:var(--display);
+  font-size:var(--t-3);
+  font-weight:400; font-style:italic;
+  line-height:1.18; color:var(--ember);
+  margin:2.5rem 0;
+  font-variation-settings:"SOFT" 40,"WONK" 1;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   NEWSLETTER
+   ══════════════════════════════════════════════════════════════ */
+.news{
+  background:var(--paper-deep);
+  border-top:1px solid var(--paper-edge);
+  border-bottom:1px solid var(--paper-edge);
+  padding-block:clamp(3rem,6vw,5.5rem);
+}
+.news__grid{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(1.75rem,4vw,4rem); align-items:center;
+}
+.news h2{ font-size:var(--t-3); margin-block:.7rem .8rem; }
+.news p{ font-family:var(--read); font-size:var(--t-1); color:var(--ink-soft); margin:0; line-height:1.55; }
+.news__form{ display:flex; flex-direction:column; gap:.85rem; }
+.news__row{
+  display:flex; align-items:stretch;
+  border-bottom:1.5px solid var(--ink);
+}
+.news__row input{
+  flex:1; min-width:0;
+  background:transparent; border:0; outline:none;
+  padding:.85rem .2rem;
+  font-family:var(--read); font-size:var(--t-1);
+}
+.news__row input::placeholder{ color:var(--ink-faint); }
+.news__row:focus-within{ border-bottom-color:var(--ember); }
+.news__row .btn{ align-self:stretch; }
+.news__fine{ font-size:var(--t--1); color:var(--ink-faint); font-family:var(--ui); }
+.news__ok{ font-family:var(--read); font-size:var(--t-1); color:var(--ember-deep); }
+.news__err{ font-size:var(--t--1); color:var(--ember-deep); font-weight:500; }
+
+/* ══════════════════════════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════════════════════════ */
+.foot{ padding-block:clamp(2.5rem,5vw,4rem) 2.5rem; }
+.foot__top{
+  display:flex; flex-wrap:wrap; align-items:flex-start;
+  justify-content:space-between; gap:2rem;
+  padding-bottom:2rem;
+}
+.foot__cols{ display:flex; flex-wrap:wrap; gap:clamp(2rem,5vw,4.5rem); }
+.foot__col{ display:flex; flex-direction:column; gap:.6rem; }
+.foot__col a{ font-size:var(--t--1); color:var(--ink-soft); transition:color .22s var(--ease); }
+.foot__col a:hover{ color:var(--ember); }
+.foot__base{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:1rem;
+  border-top:1px solid var(--rule);
+  padding-top:1.25rem;
+  font-size:var(--t--2); color:var(--ink-faint);
+}
+.foot__base em{ font-family:var(--read); font-style:italic; font-size:var(--t--1); }
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:900px){
+  .hero__grid{ grid-template-columns:1fr; }
+  .hero__art{ order:-1; justify-content:flex-start; }
+  .stroke{ max-width:132px; }
+  .news__grid{ grid-template-columns:1fr; }
+  .feat__card{ grid-template-columns:1fr; }
+}
+@media (max-width:680px){
+  .index{ grid-template-columns:1fr; }
+  .head__in{ min-height:4.25rem; flex-wrap:wrap; padding-block:.7rem; }
+  .nav{ width:100%; justify-content:space-between; gap:.75rem; }
+  .mark__word{ font-size:1.4rem; }
+  .prose{ font-size:1.12rem; }
+  .sec__head{ flex-direction:column; align-items:flex-start; gap:.75rem; }
+  .news__row{ flex-direction:column; border-bottom:0; }
+  .news__row input{ border-bottom:1.5px solid var(--ink); }
+  .news__row .btn{ justify-content:center; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-delay:0s !important;
+    transition-duration:.001ms !important;
+  }
+  .anim .stroke__path{ stroke-dashoffset:0; }
+  .anim .stroke__dot{ opacity:1; }
+  .anim .rise{ opacity:1; transform:none; }
+}
+
+@media print{
+  .head,.prog,.news,.foot,.hero__art{ display:none; }
+  body{ background:#fff; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to stories</a>
+
+<!-- shared gradient defs for every instance of the stroke -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="emberGrad" x1="0" y1="0" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1C1A16"/>
+      <stop offset=".605" stop-color="#1C1A16"/>
+      <stop offset=".645" stop-color="#C8602A"/>
+      <stop offset="1" stop-color="#C8602A"/>
+    </linearGradient>
+    <linearGradient id="emberGradV" x1="0" y1="0" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1C1A16"/>
+      <stop offset=".605" stop-color="#1C1A16"/>
+      <stop offset=".645" stop-color="#C8602A"/>
+      <stop offset="1" stop-color="#C8602A"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="head">
+  <div class="wrap head__in">
+    <a href="#/" class="mark" aria-label="Stories — home">
+      <svg class="mark__glyph" viewBox="0 0 360 800" aria-hidden="true">
+        <path d="M12 278C20 150 128 98 210 150C298 205 300 332 190 420C88 502 30 560 40 650C50 746 162 786 242 760C320 735 346 650 336 578"/>
+        <circle cx="12" cy="278" r="30" fill="#1C1A16"/>
+        <circle cx="336" cy="578" r="40" fill="#C8602A"/>
+      </svg>
+      <span class="mark__type">
+        <span class="mark__word"><b>Sto</b><i>ries</i></span>
+        <span class="mark__rule"><span class="dots"><i></i><i></i><i></i></span></span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-route="/">Stories</a>
+      <a href="#/categories" data-route="/categories">Categories</a>
+      <a href="#/about" data-route="/about">About</a>
+      <a href="#/newsletter" data-route="/newsletter">Newsletter</a>
+      <a class="nav__li" data-linkedin href="https://www.linkedin.com/company/storiesbay/posts" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2C20.1 8.7 21 11 21 14.1V21h-4v-6.1c0-1.5-.5-2.5-1.8-2.5-1.1 0-1.7.7-2 1.4-.1.2-.1.6-.1.9V21H9z"/></svg>
+        LinkedIn
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="mark">
+        <svg class="mark__glyph" viewBox="0 0 360 800" aria-hidden="true">
+          <path d="M12 278C20 150 128 98 210 150C298 205 300 332 190 420C88 502 30 560 40 650C50 746 162 786 242 760C320 735 346 650 336 578"/>
+          <circle cx="12" cy="278" r="30" fill="#1C1A16"/>
+          <circle cx="336" cy="578" r="40" fill="#C8602A"/>
+        </svg>
+        <span class="mark__type">
+          <span class="mark__word"><b>Sto</b><i>ries</i></span>
+          <span class="mark__rule"><span class="dots"><i></i><i></i><i></i></span></span>
+        </span>
+      </div>
+
+      <div class="foot__cols">
+        <div class="foot__col">
+          <span class="label">Read</span>
+          <a href="#/">All stories</a>
+          <a href="#/categories/tech">Tech</a>
+          <a href="#/categories/life">Life</a>
+          <a href="#/categories/career">Career</a>
+          <a href="#/categories/culture">Culture</a>
+        </div>
+        <div class="foot__col">
+          <span class="label">Elsewhere</span>
+          <a href="#/about">About Stories</a>
+          <a href="#/newsletter">Newsletter</a>
+          <a data-linkedin href="https://www.linkedin.com/company/storiesbay/posts" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot__base">
+      <span>© 2026 Stories</span>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <em>Too long; do read.</em>
+    </div>
+  </div>
+</footer>
+
+<div class="prog" id="prog" aria-hidden="true">
+  <svg viewBox="0 0 360 800">
+    <path class="prog__track" d="M12 278C20 150 128 98 210 150C298 205 300 332 190 420C88 502 30 560 40 650C50 746 162 786 242 760C320 735 346 650 336 578"/>
+    <path class="prog__fill" id="progFill" pathLength="1" d="M12 278C20 150 128 98 210 150C298 205 300 332 190 420C88 502 30 560 40 650C50 746 162 786 242 760C320 735 346 650 336 578"/>
+    <circle class="prog__head" id="progHead" cx="12" cy="278" r="34"/>
+  </svg>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   STORIES — a static, single-file publication.
+   Change LINKEDIN below to your real page URL.
+   ═══════════════════════════════════════════════════════════════ */
+const LINKEDIN = "https://www.linkedin.com/company/storiesbay/posts";
+
+const CURVE = "M12 278C20 150 128 98 210 150C298 205 300 332 190 420C88 502 30 560 40 650C50 746 162 786 242 760C320 735 346 650 336 578";
+
+/* Body format: plain string = paragraph · "## " = subhead · "> " = pull quote */
+const STORIES = [
+{
+  slug:"what-the-algorithm-forgot-to-ask",
+  cat:"Tech", featured:true,
+  title:"What the Algorithm Forgot to Ask",
+  dek:"Recommendation engines are extraordinarily good at predicting what you will click. Nobody ever asked them to predict what you would be glad you read.",
+  author:"Ananya Raghavan", mins:14, date:"14 August 2026",
+  body:[
+    "There is a room in every large technology company where someone decides what you see next. It is not a sinister room. Mostly it contains people who are tired, a dashboard that refreshes every four seconds, and a number that has to be larger by the end of the quarter than it was at the beginning.",
+    "The number is usually some version of engagement. Time spent, sessions started, items opened, the rate at which a thumb keeps moving. These are honest measurements of real behaviour, and that is exactly the problem. They are excellent measures of something adjacent to what any of us actually wants.",
+    "Ask me at eleven at night what I would like to watch and I will tell you, sincerely, something I will resent having watched. I am not lying in that moment. I am simply not the same person who will wake up at six and wish he had gone to bed. Both of us are me. Only one of us is holding the phone.",
+    "> We built machines to answer the question we knew how to score, and then we quietly forgot it was not the question we cared about.",
+    "## The tyranny of the measurable",
+    "Robert McNamara ran the American war in Vietnam on body counts, because body counts could be counted. The metric was not fraudulent. Soldiers really did die, and someone really did tally them. What the metric could not hold was whether any of it was working, and so, for years, that question was functionally unasked. The failure was not dishonesty. It was a kind of arithmetic optimism.",
+    "Software has inherited this instinct wholesale. We instrument what is cheap to instrument, then let the instrument define the ambition. Nobody in that room ever votes to make the product worse. They vote, over and over, for the version of better that the dashboard can see.",
+    "I sat in a product review once where a young researcher proposed measuring regret. Her idea was almost comically simple: wait seven days, then ask a sample of people whether they were glad they had spent that time. Not satisfied. Glad. The room liked it enormously and nothing happened, because the signal took a week to arrive and the sprint was two.",
+    "That is the whole story, really. Not malice, not even negligence. A latency mismatch between the things worth knowing and the calendar we agreed to run on.",
+    "## What a patient system would look like",
+    "Imagine a feed that scored itself on the following week's opinion rather than the next four seconds of behaviour. It would recommend fewer things. It would recommend longer things, because a long piece that lands has a much better ratio of gladness to minutes than nine short ones that merely pass. It would sometimes show you nothing at all, which no growth team on earth would survive proposing.",
+    "It would also, I suspect, be a smaller business, and I want to be honest that this is the real obstacle rather than any technical one. We know how to build the patient version. We have never been able to explain it to a board.",
+    "Which is roughly why a place like this exists. A long piece is a bet that your attention is worth more than its resale value — that you came here to finish something, not to be measured while you failed to."
+  ]
+},
+{
+  slug:"stopped-answering-on-the-first-ring",
+  cat:"Life",
+  title:"The Year I Stopped Answering on the First Ring",
+  dek:"I thought responsiveness was a virtue. It turned out to be a way of letting other people decide what my day was about.",
+  author:"Devika Menon", mins:9, date:"9 August 2026",
+  body:[
+    "For most of my twenties I was proud of being reachable. I replied to messages inside a minute, picked up unknown numbers, and treated a full inbox as a moral failing rather than a fact of employment. If you had asked me why, I would have said something about being reliable. I meant something closer to being liked.",
+    "What I did not understand is that responsiveness is a transfer of authorship. Every time I answered instantly, I handed the next twenty minutes of my life to whoever had thought of me most recently. My days were not planned. They were assembled, by other people, out of their own urgencies.",
+    "The change was undramatic and slightly embarrassing. I began waiting. Not strategically, not as a technique from a book about deep work — I simply let the phone ring twice, then four times, then sometimes not at all, and noticed that almost nothing broke. The genuinely urgent things found me anyway. They always do. Urgency is remarkably resourceful.",
+    "What returned in the gaps was not productivity, which is what I had hoped for and would have been a poor trade. What returned was continuity: the ability to hold a single thought long enough for it to become a second thought. I had not lost my concentration. I had been renting it out, by the minute, to anyone who asked."
+  ]
+},
+{
+  slug:"the-ladder-is-a-trellis",
+  cat:"Career",
+  title:"Nobody Tells You the Ladder Is a Trellis",
+  dek:"Promotion tracks are drawn as straight lines because straight lines are easy to print. Almost no useful career has ever been one.",
+  author:"Rohan Bhatt", mins:11, date:"2 August 2026",
+  body:[
+    "The career ladder is the most successful bad metaphor in professional life. It survives because it is legible: rungs, one above another, a single direction that counts as progress and one that counts as failure. Every performance framework I have ever been handed is a ladder drawn in a document by someone who did not climb one.",
+    "A trellis is a better picture. It has a direction — things do grow upward — but it also has lateral movement, dead ends that turn out to be structural, and a great deal of sideways travel that only looks like stalling if you are measuring altitude alone. The gardener's word for the sideways part is establishing.",
+    "> The years I would now call formative are, on paper, the years I did not get promoted.",
+    "I spent two years running a function I was not qualified for, at a company that no longer exists, and it taught me more than the two title changes that bracketed it. On a ladder that period reads as flat. On a trellis it is the part where the plant got wide enough to carry weight later.",
+    "The practical consequence is about how you evaluate an offer. Ladder-thinking asks what the title is. Trellis-thinking asks what surface area you will have: how many kinds of problem you will touch, how many people will see you work, how much of the thing you will be allowed to hold at once. Surface area compounds. Titles mostly reset when you change buildings."
+  ]
+},
+{
+  slug:"in-defence-of-the-long-sentence",
+  cat:"Culture",
+  title:"In Defence of the Long Sentence",
+  dek:"Short sentences are honest, we are told. But some thoughts genuinely have subordinate clauses, and flattening them is its own kind of lie.",
+  author:"Meera Iyer", mins:7, date:"27 July 2026",
+  body:[
+    "Every style guide written since 1946 tells you to cut. Shorter words, shorter sentences, one idea per line. This advice is correct often enough to have become a reflex, and reflexes are where thinking goes to retire.",
+    "The long sentence does something the short one structurally cannot: it holds several things in suspension at once and makes you feel their relation before it resolves them. Subordination is not decoration. A clause that hangs, qualified and waiting, is the sound of a mind that has not finished making up its mind — which is, quite often, the honest condition of the person writing.",
+    "Chop that into three declaratives and you have not clarified the thought. You have replaced it with three smaller thoughts that each sound more certain than the writer was. Brevity flatters confidence. That is precisely why it sells.",
+    "None of this is an argument for length as such. A bad long sentence is worse than a bad short one, in the way a collapsed bridge is worse than a collapsed shed. It is an argument for fit: let the sentence be as long as the thought is complicated, and no longer, and stop apologising when the thought is genuinely complicated."
+  ]
+},
+{
+  slug:"codebase-nobody-owns",
+  cat:"Tech",
+  title:"Notes From a Codebase Nobody Owns",
+  dek:"Every company has one: the service everything depends on and no team will claim. A field report from eight months inside it.",
+  author:"Sam Oyelaran", mins:12, date:"19 July 2026",
+  body:[
+    "It was called billing-sync, it was written in 2017, and by the time I inherited it, four teams depended on it and none of them appeared on any document as its owner. I use the word inherited deliberately. Nobody assigned it to me. I fixed something in it once, and that was apparently enough to constitute a claim of title.",
+    "Unowned code is not neglected code. That is the surprise. billing-sync was maintained with enormous care, in tiny defensive increments, by perhaps a dozen people who each touched it in an emergency and left behind exactly one comment explaining the thing that had just gone wrong. Read end to end, the file was less a program than a memorial.",
+    "## Archaeology as a job description",
+    "The work was mostly reading. There was a function called reconcileLate that nobody dared change, and it took me three weeks to establish, from a chain of expired links and one person's memory, that it existed because a payment processor in 2019 had returned settlement dates in the wrong timezone for eleven days. The processor fixed it. The function stayed. It had become load-bearing by accident.",
+    "You cannot delete code like this by reasoning about it. You can only delete it by finding the person who remembers, and the half-life on that is about eighteen months. After that the code is not legacy. It is folklore, and you maintain folklore by respecting it.",
+    "The lesson I took was not about ownership documents, which we duly wrote and which duly went stale. It was that a system's real documentation is the continuous employment of the people who were there. Every resignation is a partial loss of source."
+  ]
+},
+{
+  slug:"i-was-very-busy-for-three-years",
+  cat:"Career",
+  title:"I Was Very Busy for Three Years",
+  dek:"I have excellent notes from that period. I cannot tell you a single thing I decided.",
+  author:"Priya Nair", mins:10, date:"11 July 2026",
+  body:[
+    "Between 2021 and 2024 I attended, conservatively, four thousand meetings. I know this because I still have the calendar, and I went back through it recently the way you might go through a shoebox of receipts, looking for evidence of a life.",
+    "The calendar is immaculate. Colour-coded, no conflicts, agendas attached. It is the record of someone in complete control of her time, and it documents almost nothing. I could not find the decisions. I found the discussions of decisions, the pre-alignments before the discussions, and the follow-ups afterward, arranged in tidy recurring blocks stretching over three years like wallpaper.",
+    "> Busyness is not the opposite of thinking. It is a very convincing imitation of it, and it is much easier to schedule.",
+    "What I have come to believe is that the meeting is a technology for distributing responsibility until it is too thin to be felt by anyone. Nobody in a room of nine decides. The room converges, which is a passive-voice event with no author, and everyone leaves feeling productive and slightly relieved.",
+    "I now keep a second document alongside the calendar. It has one line per week, and the line has to name something I decided and could be wrong about. Some weeks are blank. The blank weeks are the honest part, and they were always there — I just used to be too busy to see them."
+  ]
+},
+{
+  slug:"inventory-of-things-that-take-time",
+  cat:"Life",
+  title:"A Small Inventory of Things That Take Time",
+  dek:"Bread. Friendship. Grief. Learning an instrument badly. A list of things that refuse to be hurried, and what they have in common.",
+  author:"Aditya Rao", mins:6, date:"3 July 2026",
+  body:[
+    "Bread takes time because the yeast is alive and has its own opinion about the schedule. You can warm the room and shorten the wait, and the loaf will tell on you: thinner flavour, coarser crumb, a texture that is technically bread and somehow a rough draft of it.",
+    "Friendship takes time because it is made almost entirely of low-stakes repetition. Nothing important happens in most of it. That is the mechanism. Trust is not built in the crisis; it is withdrawn there, against a balance accumulated over hundreds of unremarkable Tuesdays.",
+    "Grief takes time because it is not a problem being solved but a shape being learned. People who try to hurry it end up carrying it anyway, later, and usually at an inconvenient moment in a supermarket.",
+    "What these share is that the duration is not a cost of the process. It is the process. There is no version where you get the same result faster, only versions where you get a different, thinner result and agree to call it the same thing. Almost everything sold to us as efficiency is that agreement, priced attractively."
+  ]
+},
+{
+  slug:"slow-return-of-the-letter",
+  cat:"Culture",
+  title:"The Slow Return of the Letter",
+  dek:"Handwritten mail is rising, and not out of nostalgia. It is the last medium where the other person cannot reply instantly.",
+  author:"Zoya Haque", mins:8, date:"25 June 2026",
+  body:[
+    "The stationery shop near my flat has expanded twice in four years, which in a neighbourhood that has lost two bookshops is worth explaining. The owner's theory, offered while wrapping paper I did not need, is that people are not buying nostalgia. They are buying delay.",
+    "A letter has a built-in silence. You write it knowing the reply is a week away, and that knowledge changes the writing: you say more, hedge less, and finish thoughts, because there is no possibility of a quick correction. The medium enforces completeness. Nothing about email does this, and nothing about messaging even pretends to.",
+    "There is also the matter of the object. A letter is evidence that someone spent a resource on you that cannot be spent at scale — not money, which is easy, but a specific unrepeatable half hour in which they were doing nothing else. This is why the form resists automation. A mass-produced letter is not a cheaper letter. It is a different thing wearing the costume.",
+    "I am not going to argue that we should return to correspondence, which would be silly and which nobody is doing. But it is worth noticing what we gave up when the reply became free, and instant, and therefore not really a reply at all — just the next message, in a sequence with no end and no shape."
+  ]
+},
+{
+  slug:"everything-is-a-draft",
+  cat:"Tech",
+  title:"Everything Is a Draft, Including the System",
+  dek:"Software people talk about finished the way novelists do: wistfully, and never about their own work.",
+  author:"Ishan Kapoor", mins:13, date:"16 June 2026",
+  body:[
+    "The most useful sentence I ever heard in a design review was an engineer saying, flatly, that the architecture we had spent six weeks on was a draft. Not a prototype, which implies it is going to be replaced by the real one. A draft, which implies the real one will be this, revised, by people who know more than we currently do.",
+    "The distinction matters because prototypes license carelessness and drafts do not. You write a draft properly. You simply write it knowing it is early, which changes what you optimise for: legibility over cleverness, reversibility over performance, and a very high tolerance for leaving a comment that says you are not sure.",
+    "## Against the finished system",
+    "Every system I have seen described as finished was in fact abandoned, and the two are hard to distinguish from the outside. The codebase stops changing either because it is perfect or because everyone who understood it has left, and the artefact looks identical in both cases. Stability is not a property of the code. It is a property of the relationship between the code and the people currently paying attention to it.",
+    "Which reframes technical debt rather usefully. Debt is not the messy code; messy code that nobody needs to touch is free. Debt is the gap between how much a system will need to change and how easily it currently can — and that gap moves when the business moves, without anybody committing anything.",
+    "> A system is not finished when there is nothing left to add. It is finished when there is nobody left who could.",
+    "So we write drafts, and we say so out loud, and we try to leave the next person more context than we were left. That is not a lowering of standards. In a field where nothing is ever done, it is the only standard that survives contact with the work."
+  ]
+}
+];
+
+const CATS = ["Tech","Life","Career","Culture"];
+const slugCat = c => c.toLowerCase();
+
+/* ── helpers ─────────────────────────────────────────────────── */
+const curveSVG = cls => `
+  <svg class="${cls}" viewBox="0 0 360 800" aria-hidden="true">
+    <path class="stroke__path" pathLength="1" d="${CURVE}"/>
+    <circle class="stroke__dot stroke__dot--a" cx="12" cy="278" r="8.5" fill="#1C1A16"/>
+    <circle class="stroke__dot stroke__dot--b" cx="336" cy="578" r="11" fill="#C8602A"/>
+  </svg>`;
+
+/* one tick per minute of reading — the measure is literal */
+const measure = m => `
+  <span class="measure">
+    <span class="measure__ticks" aria-hidden="true">${'<i></i>'.repeat(m)}</span>
+    <span class="measure__n">${m} min</span>
+  </span>`;
+
+const byline = s => `
+  <span class="byline">
+    <b>${s.author}</b><span class="sep"></span><span>${s.date}</span>
+  </span>`;
+
+const dots = `<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`;
+
+const card = s => `
+  <a class="card" href="#/story/${s.slug}">
+    <span class="card__top">
+      <span class="card__cat">${s.cat}</span>
+      ${measure(s.mins)}
+    </span>
+    <h3 class="card__title">${s.title}</h3>
+    <p class="card__dek">${s.dek}</p>
+    ${byline(s)}
+  </a>`;
+
+const newsletterBand = `
+  <section class="news" id="newsletter">
+    <div class="wrap news__grid">
+      <div>
+        <span class="label label--ember">The Sunday letter</span>
+        <h2>One story, every <em>Sunday</em></h2>
+        <p>No digests, no roundups, no five-things-we-learned. One piece, chosen because it was worth the whole morning.</p>
+      </div>
+      <form class="news__form" id="newsForm" novalidate>
+        <div class="news__row">
+          <input id="newsEmail" type="email" inputmode="email" autocomplete="email"
+                 placeholder="you@somewhere.com" aria-label="Email address" required>
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <p class="news__fine" id="newsNote">Sundays only. Leave whenever you like.</p>
+      </form>
+    </div>
+  </section>`;
+
+/* ── views ───────────────────────────────────────────────────── */
+function viewHome(){
+  const feat = STORIES.find(s => s.featured);
+  const rest = STORIES.filter(s => !s.featured);
+  return `
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="hero__tldr rise rise-1">tl;dr</span>
+        <h1 class="rise rise-2"><span>Too long;</span><span><em>do read.</em></span></h1>
+        <p class="hero__lede rise rise-3">A quiet place for the pieces that do not fit in a scroll. No sidebars, no images, nothing flashing at the edges — one story at a time, long enough to change your mind.</p>
+        <div class="hero__acts rise rise-4">
+          <a class="btn" href="#/story/${feat.slug}">Start reading <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#/about">Why we do this</a>
+        </div>
+      </div>
+      <div class="hero__art">${curveSVG('stroke')}</div>
+    </div>
+  </section>
+
+  <section class="feat">
+    <div class="wrap">
+      <a class="feat__card" href="#/story/${feat.slug}">
+        <div class="feat__aside">
+          <span class="label label--ember">Featured</span>
+          ${measure(feat.mins)}
+          <span class="label">${feat.cat}</span>
+        </div>
+        <div class="feat__body">
+          <h2 class="feat__title">${feat.title}</h2>
+          <p class="feat__dek">${feat.dek}</p>
+          ${byline(feat)}
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:var(--band)">
+    <div class="sec__head">
+      <h2>Recent <em>stories</em></h2>
+      <a class="btn btn--ghost" href="#/categories">Browse by category <span class="btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="index">${rest.map(card).join('')}</div>
+  </section>
+
+  ${newsletterBand}`;
+}
+
+function viewCategories(active){
+  const list = active ? STORIES.filter(s => slugCat(s.cat) === active) : STORIES.slice();
+  const count = c => STORIES.filter(s => s.cat === c).length;
+  return `
+  <section class="page">
+    <div class="wrap">
+      <div class="page__head">
+        <span class="label label--ember">Categories</span>
+        <h1>Four things we keep <em>coming back to</em></h1>
+        <p>Tech, life, career, culture. The tags are loose on purpose — most of the good pieces belong to two of them.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter stories by category">
+        <button class="chip" data-cat="" aria-pressed="${!active}">All <sup>${STORIES.length}</sup></button>
+        ${CATS.map(c => `<button class="chip" data-cat="${slugCat(c)}" aria-pressed="${active===slugCat(c)}">${c} <sup>${count(c)}</sup></button>`).join('')}
+      </div>
+
+      ${list.length
+        ? `<div class="index">${list.map(card).join('')}</div>`
+        : `<p class="empty">Nothing filed here yet. ${dots}</p>`}
+    </div>
+  </section>`;
+}
+
+function viewAbout(){
+  return `
+  <section class="page">
+    <div class="wrap manifesto">
+      <span class="label label--ember">About</span>
+      <h1 style="font-size:var(--t-4);margin-block:.7rem 1.6rem">Against the <em>summary</em></h1>
+      <div class="prose">
+        <p>Stories began as an argument with a habit. Somewhere in the last decade we all agreed that the respectful thing to do with a piece of writing was to compress it — three bullets at the top, a summary above the fold, the whole thought pre-chewed for a reader assumed to be in a hurry and not very interested.</p>
+        <p>That assumption is now self-fulfilling. Write for skimming long enough and you get readers who can only skim, and then writers who can only produce the thing that survives skimming, which is a claim without its reasoning attached. A claim without reasoning is not a short version of an argument. It is a different object, and you cannot disagree with it usefully.</p>
+        <div class="manifesto__pull">Some things are only true at length.</div>
+        <p>So the tagline is not a joke, or not only a joke. <em>Too long; do read.</em> We publish pieces that take twenty minutes because they need twenty minutes, and we tell you exactly how long before you start — one tick for every minute, so the cost is honest and yours to accept or decline.</p>
+        <h2>What we publish</h2>
+        <p>First-person pieces with something at stake for the person writing. Reported essays where the reporting was actually done. Arguments that name what would change the author's mind. We are interested in tech, work, and the culture that grows around both, mostly because that is where the most consequential thinking is currently being done in the worst prose.</p>
+        <h2>What we do not do</h2>
+        <p>There are no images on this site. Not as a stunt — we simply have not found a photograph that improved an essay, and every one we tried made the page feel like it was selling something. There is no comment section, no reading list, no related-posts carousel engineered to prevent you from leaving. When a piece ends, it ends, and we offer you exactly one thing to read next.</p>
+        <p>We publish on Sundays. If that suits you, the letter below is the whole of our marketing.</p>
+      </div>
+      <div class="story__end">${dots}</div>
+    </div>
+  </section>
+
+  ${newsletterBand}`;
+}
+
+function viewStory(slug){
+  const i = STORIES.findIndex(s => s.slug === slug);
+  if(i < 0) return viewMissing();
+  const s = STORIES[i];
+  const next = STORIES[(i + 1) % STORIES.length];
+
+  const body = s.body.map(b => {
+    if(b.startsWith('## ')) return `<h2>${b.slice(3)}</h2>`;
+    if(b.startsWith('> '))  return `<blockquote>${b.slice(2)}</blockquote>`;
+    return `<p>${b}</p>`;
+  }).join('');
+
+  return `
+  <article class="story">
+    <div class="wrap story__in">
+      <header class="story__hat">
+        <a class="label label--ember" href="#/categories/${slugCat(s.cat)}">${s.cat}</a>
+        <h1>${s.title}</h1>
+        <p class="story__dek">${s.dek}</p>
+        <div class="story__meta">
+          ${byline(s)}
+          <span class="sep"></span>
+          ${measure(s.mins)}
+        </div>
+      </header>
+
+      <div class="prose" id="prose">${body}</div>
+
+      <div class="story__end">${dots}</div>
+
+      <a class="nextup" href="#/story/${next.slug}">
+        <span class="label">Read next — ${next.cat}, ${next.mins} min</span>
+        <h3>${next.title}</h3>
+      </a>
+    </div>
+  </article>
+
+  ${newsletterBand}`;
+}
+
+function viewMissing(){
+  return `
+  <section class="page">
+    <div class="wrap manifesto">
+      <span class="label label--ember">Not here</span>
+      <h1 style="font-size:var(--t-4);margin-block:.7rem 1rem">That story <em>moved</em></h1>
+      <p style="font-family:var(--read);font-size:var(--t-1);color:var(--ink-soft)">The link is wrong or the piece was never published. The index has everything we have.</p>
+      <div class="hero__acts"><a class="btn" href="#/">Back to the stories <span class="btn__arrow" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>`;
+}
+
+/* ── router ──────────────────────────────────────────────────── */
+const main = document.getElementById('main');
+const prog = document.getElementById('prog');
+const progFill = document.getElementById('progFill');
+const progHead = document.getElementById('progHead');
+let isStory = false;
+
+function route(){
+  const path = (location.hash.replace(/^#/, '') || '/').replace(/\/+$/, '') || '/';
+  const parts = path.split('/').filter(Boolean);
+  let html, navKey = path, toNewsletter = false;
+
+  if(parts[0] === 'story'){
+    html = viewStory(parts[1]); navKey = '/';
+  } else if(parts[0] === 'categories'){
+    html = viewCategories(parts[1] || ''); navKey = '/categories';
+  } else if(parts[0] === 'about'){
+    html = viewAbout();
+  } else if(parts[0] === 'newsletter'){
+    html = viewHome(); navKey = '/newsletter'; toNewsletter = true;
+  } else {
+    html = viewHome(); navKey = '/';
+  }
+
+  isStory = parts[0] === 'story';
+  main.innerHTML = html;
+  document.title = isStory
+    ? `${STORIES.find(s => s.slug === parts[1])?.title || 'Not found'} — Stories`
+    : 'Stories — Too long; do read.';
+
+  document.querySelectorAll('.nav a[data-route]').forEach(a =>
+    a.classList.toggle('on', a.dataset.route === navKey));
+
+  /* replay the entrance choreography on every view change */
+  main.classList.remove('anim');
+  void main.offsetWidth;
+  main.classList.add('anim');
+
+  prog.classList.toggle('show', isStory);
+  updateProgress();
+
+  if(toNewsletter){
+    requestAnimationFrame(() =>
+      document.getElementById('newsletter')?.scrollIntoView({block:'start'}));
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
+/* ── reading progress: the logo's own stroke, filling as you read ── */
+const total = progFill.getTotalLength();
+
+function updateProgress(){
+  if(!isStory) return;
+  const prose = document.getElementById('prose');
+  if(!prose) return;
+  const start = prose.offsetTop;
+  const span = Math.max(prose.offsetHeight - window.innerHeight * .55, 1);
+  const p = Math.min(Math.max((window.scrollY - start + window.innerHeight * .45) / span, 0), 1);
+  progFill.style.strokeDashoffset = String(1 - p);
+  const pt = progFill.getPointAtLength(p * total);
+  progHead.setAttribute('cx', pt.x);
+  progHead.setAttribute('cy', pt.y);
+  progHead.style.fill = p > .58 ? '#C8602A' : '#1C1A16';
+}
+
+let ticking = false;
+addEventListener('scroll', () => {
+  if(ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { updateProgress(); ticking = false; });
+}, {passive:true});
+addEventListener('resize', updateProgress);
+
+/* ── newsletter (no backend — captures and confirms locally) ── */
+main.addEventListener('submit', e => {
+  const form = e.target.closest('#newsForm');
+  if(!form) return;
+  e.preventDefault();
+  const input = form.querySelector('#newsEmail');
+  const note = form.querySelector('#newsNote');
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim());
+
+  if(!ok){
+    note.className = 'news__err';
+    note.textContent = 'That address is missing something. Check it and try again.';
+    input.focus();
+    return;
+  }
+  form.innerHTML = `<p class="news__ok">You are on the list. The next story lands Sunday morning.</p>
+                    <p class="news__fine">Nothing else will arrive in between.</p>`;
+});
+
+/* ── category filtering ── */
+main.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  const cat = chip.dataset.cat;
+  location.hash = cat ? `#/categories/${cat}` : '#/categories';
+});
+
+/* ── LinkedIn links, set in one place ── */
+document.querySelectorAll('[data-linkedin]').forEach(a => { a.href = LINKEDIN; });
+
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
